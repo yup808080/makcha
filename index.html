@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#05060b;color:#f3ead9;overflow:hidden;touch-action:none;font:16px/1.5 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-user-select:none;user-select:none}
 canvas{position:fixed;inset:0;display:block;outline:none}
-#cover{position:fixed;inset:0;background:#05060b url(cover.jpg?v=1798092041) center/cover;display:grid;align-items:end;justify-items:center;padding:0 24px 4vh}
+#cover{position:fixed;inset:0;background:#05060b url(cover.jpg?v=1798092642) center/cover;display:grid;align-items:end;justify-items:center;padding:0 24px 4vh}
 #box{width:min(420px,100%);text-align:center;background:rgba(4,4,7,.72);padding:18px 20px}
 button{width:100%;min-height:52px;font:700 20px/1 inherit;font-family:inherit;color:#f4e9dc;background:#7a1712;border:0;cursor:pointer}
 button:focus-visible{outline:3px solid #fff}
@@ -25,16 +25,16 @@ button[hidden],#bar[hidden]{display:none}
 <p id="msg">첫 실행은 약 60MB를 받으니 와이파이를 권합니다. 폰은 가로로 돌려 주세요.</p>
 </div></div>
 <div id="turn"><span>폰을 가로로 돌려 주세요</span></div>
-<script src="index.js?v=1798092041"></script>
+<script src="index.js?v=1798092642"></script>
 <script>
 {
-const $=i=>document.getElementById(i), PARTS={"index.wasm": ["index-wasm-0.bin", "index-wasm-1.bin", "index-wasm-2.bin"], "index.pck": ["index-pck-0.bin", "index-pck-1.bin"]}, SIZES={"index.wasm": 43699190, "index.pck": 23078256}, total=Object.values(SIZES).reduce((a,b)=>a+b,0);
+const $=i=>document.getElementById(i), PARTS={"index.wasm": ["index-wasm-0.bin", "index-wasm-1.bin", "index-wasm-2.bin"], "index.pck": ["index-pck-0.bin", "index-pck-1.bin"]}, SIZES={"index.wasm": 43699190, "index.pck": 23081856}, total=Object.values(SIZES).reduce((a,b)=>a+b,0);
 let got=0;
 const show=()=>{const p=Math.min(100,got/total*100);$('fill').style.width=p+'%';$('msg').textContent=p<100?'받는 중 '+Math.floor(p)+'%':'여는 중… 잠시만 기다려 주세요'};
 const load=async(name,type)=>{
   const out=new Uint8Array(SIZES[name]);let at=0;
   for(const part of PARTS[name]){
-    const r=await real(part+'?v=1798092041');if(!r.ok)throw new Error(part+' '+r.status);
+    const r=await real(part+'?v=1798092642');if(!r.ok)throw new Error(part+' '+r.status);
     const rd=r.body.getReader();
     for(;;){const{done,value}=await rd.read();if(done)break;out.set(value,at);at+=value.length;got+=value.length;show()}
   }
