@@ -1,0 +1,1 @@
+{"name": "막차", "short_name": "막차", "display": "fullscreen", "orientation": "landscape", "background_color": "#05060b", "theme_color": "#05060b", "start_url": ".", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
