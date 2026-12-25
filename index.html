@@ -3,13 +3,13 @@
 <title>막차</title>
 <meta name="claude:search" content="막차: 비 내리는 밤 서울 을지로에서 시작하는 2.5D 좀비 횡스크롤 액션 게임. 회사원 한도윤이 되어 사무실, 골목, 공구상가, 지하철역을 지나 막차를 향해 달린다. 도트 그래픽, 키보드와 터치로 바로 플레이하는 브라우저 게임.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest?v=1798183286"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest?v=1798184783"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#05060b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#05060b;color:#f3ead9;overflow:hidden;touch-action:none;font:16px/1.5 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-user-select:none;user-select:none}
 canvas{position:fixed;inset:0;display:block;outline:none}
-#cover{position:fixed;inset:0;background:#05060b url(cover.jpg?v=1798183286) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1vh;padding:2vh 24px 3vh}
+#cover{position:fixed;inset:0;background:#05060b url(cover.jpg?v=1798184783) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1vh;padding:2vh 24px 3vh}
 #name{flex:0 1 auto;min-height:0;height:52vh;max-width:90%;object-fit:contain}
 #box{width:min(420px,100%);text-align:center;background:rgba(4,4,7,.72);padding:18px 20px;flex:none}
 button{width:100%;min-height:52px;font:700 20px/1 inherit;font-family:inherit;color:#f4e9dc;background:#7a1712;border:0;cursor:pointer}
@@ -23,13 +23,13 @@ button[hidden],#bar[hidden]{display:none}
 @media (orientation:portrait) and (pointer:coarse){#turn{display:block}}
 </style></head><body>
 <canvas id="canvas" tabindex="0">이 브라우저는 캔버스를 지원하지 않습니다.</canvas>
-<div id="cover"><img id="name" src="title.png?v=1798183286" alt="막차. 이 열차는 막차입니다"><div id="box">
+<div id="cover"><img id="name" src="title.png?v=1798184783" alt="막차. 이 열차는 막차입니다"><div id="box">
 <button id="go">시작하기</button>
 <div id="bar" hidden><i id="fill"></i></div>
 <p id="msg">첫 실행은 약 60MB를 받으니 와이파이를 권합니다. 폰은 가로로 돌려 주세요.</p>
 </div></div>
 <div id="turn" role="alert" aria-label="폰을 가로로 돌려 주세요"><canvas id="lcd"></canvas></div>
-<script src="index.js?v=1798183286"></script>
+<script src="index.js?v=1798184783"></script>
 <script>
 // Held upright: a dying phone screen that can only say one thing.
 {
@@ -66,13 +66,13 @@ const draw=now=>{
 };requestAnimationFrame(draw);
 }
 {
-const $=i=>document.getElementById(i), PARTS={"index.wasm": ["index-wasm-936ad0b1.bin", "index-wasm-3420f7e2.bin", "index-wasm-4b404522.bin"], "index.pck": ["index-pck-bb5f110b.bin", "index-pck-f907c704.bin", "index-pck-439802ec.bin", "index-pck-9afe3f38.bin", "index-pck-bd9ce223.bin"]}, SIZES={"index.wasm": 43699190, "index.pck": 73861184}, total=Object.values(SIZES).reduce((a,b)=>a+b,0);
+const $=i=>document.getElementById(i), PARTS={"index.wasm": ["index-wasm-936ad0b1.bin", "index-wasm-3420f7e2.bin", "index-wasm-4b404522.bin"], "index.pck": ["index-pck-a32ba4d8.bin", "index-pck-f22a972e.bin", "index-pck-898ca630.bin", "index-pck-9c69825b.bin", "index-pck-14963cc9.bin"]}, SIZES={"index.wasm": 43699190, "index.pck": 74599408}, total=Object.values(SIZES).reduce((a,b)=>a+b,0);
 let got=0;
 const show=()=>{const p=Math.min(100,got/total*100);$('fill').style.width=p+'%';$('msg').textContent=p<100?'받는 중 '+Math.floor(p)+'%':'여는 중… 잠시만 기다려 주세요'};
 const load=async(name,type)=>{
   const out=new Uint8Array(SIZES[name]);let at=0;
   for(const part of PARTS[name]){
-    const r=await real(part+'?v=1798183286');if(!r.ok)throw new Error(part+' '+r.status);
+    const r=await real(part+'?v=1798184783');if(!r.ok)throw new Error(part+' '+r.status);
     const rd=r.body.getReader();
     for(;;){const{done,value}=await rd.read();if(done)break;out.set(value,at);at+=value.length;got+=value.length;show()}
   }
@@ -88,7 +88,7 @@ const full=async()=>{if(!touch||document.fullscreenElement||matchMedia('(display
 addEventListener('touchend',full,{capture:true,passive:true});addEventListener('click',full,true);
 if(touch&&!root.requestFullscreen&&!root.webkitRequestFullscreen)$('msg').textContent+=' 공유 버튼에서 "홈 화면에 추가"로 열면 화면이 꽉 찹니다.';
 // A tab left open, or a cached copy of this page, must never load the files of a newer release: ask which one is live and move to it.
-const VER='1798183286';let busy=false;
+const VER='1798184783';let busy=false;
 const fresh=async()=>{if(busy||!$('cover'))return true;try{const r=await real('version.txt?t='+Date.now(),{cache:'no-store'});const n=r.ok?(await r.text()).trim():'';
   if(/^\d+$/.test(n)&&n>VER&&new URLSearchParams(location.search).get('v')!==n){location.replace(location.pathname+'?v='+n+(location.search.includes('seoa')?'&seoa':''));return false}}catch(e){}return true};
 fresh();addEventListener('pageshow',e=>{if(e.persisted)fresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
